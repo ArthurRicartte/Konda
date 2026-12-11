@@ -15,7 +15,7 @@ MODELO = "gemini-3.5-flash-lite"
 
 # 2. Carregar ontologia e rodar raciocinador OWL-RL
 g = rdflib.Graph()
-g.parse(Path(__file__).parent / "OntoSerpentes.ttl", format="turtle")
+g.parse("Ontologia/OntoSerpentes.ttl", format="turtle")
 owlrl.DeductiveClosure(owlrl.OWLRL_Semantics).expand(g)
 
 def curto(uri):
