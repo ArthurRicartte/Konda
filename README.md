@@ -34,6 +34,14 @@ pip install -r requirements.txt
 GEMINI_API_KEY="sua_chave_aqui"
 ```
 
+> **Nota sobre o modelo de IA:** Qualquer chave gerada no Google AI Studio (incluindo a camada gratuita)
+> já dá acesso aos modelos padrão na nuvem, como o `gemini-3.5-flash-lite` configurado no projeto.
+> Você só precisará alterar a constante `MODELO` em `src/llm_GraphRag.py` caso deseje:
+> 1. Testar outro modelo da família Gemini por conta própria (por exemplo, `gemini-2.5-pro`).
+> 2. Atualizar o nome caso o Google descontinue a versão atual no futuro (erro `404 Not Found` na API).
+>
+> Fora esses casos, basta configurar sua própria `GEMINI_API_KEY` no arquivo `.env` e executar o sistema normalmente.
+
 ### 5. Iniciar a aplicação
 ```bash
 streamlit run TelaInicial.py
