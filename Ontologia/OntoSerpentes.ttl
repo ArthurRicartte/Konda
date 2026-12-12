@@ -1,34 +1,31 @@
-#Aqui ficará a ontologia das serpentes em rdf/owl
-
-#Essa que está por enquanto é a antiga:
 @prefix cobra: <http://exemplo.org/cobras#> .
 @prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix owl:   <http://www.w3.org/2002/07/owl#> .
 @prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
 
 # ==============================================================================
-# Hierarquia de classes (12 Classes com pelo menos 2 níveis de profundidade)
+# Hierarquia de classes (12 Classes com pelo menos 2 n�veis de profundidade)
 # ==============================================================================
 
 # --- Raiz 1: Serpentes ---
 cobra:Serpente a rdfs:Class .
 
-# Nível 1 abaixo da Raiz 1
+# N�vel 1 abaixo da Raiz 1
 cobra:Peconhenta a rdfs:Class ;
     rdfs:subClassOf cobra:Serpente .
 
 cobra:NaoPeconhenta a rdfs:Class ;
     rdfs:subClassOf cobra:Serpente ;
-    owl:disjointWith cobra:Peconhenta . # Axioma OWL 1: Disjunção de classes
+    owl:disjointWith cobra:Peconhenta . # Axioma OWL 1: Disjun��o de classes
 
-# Nível 2 abaixo da Raiz 1 (Famílias Peçonhentas)
+# N�vel 2 abaixo da Raiz 1 (Fam�lias Pe�onhentas)
 cobra:Viperidae a rdfs:Class ;
     rdfs:subClassOf cobra:Peconhenta .
 
 cobra:Elapidae a rdfs:Class ;
     rdfs:subClassOf cobra:Peconhenta .
 
-# Nível 2 abaixo da Raiz 1 (Famílias Não Peçonhentas)
+# N�vel 2 abaixo da Raiz 1 (Fam�lias N�o Pe�onhentas)
 cobra:Boidae a rdfs:Class ;
     rdfs:subClassOf cobra:NaoPeconhenta .
 
@@ -38,11 +35,10 @@ cobra:Colubridae a rdfs:Class ;
 cobra:Aniliidae a rdfs:Class ;
     rdfs:subClassOf cobra:NaoPeconhenta .
 
-
-# --- Raiz 2: Biomas ---
+# --- Raiz 3: Biomas
 cobra:Bioma a rdfs:Class .
 
-# Nível 1 abaixo da Raiz 2
+# --- N�vel 1 abaixo da Raiz 3
 cobra:BiomaFlorestal a rdfs:Class ;
     rdfs:subClassOf cobra:Bioma .
 
@@ -50,7 +46,7 @@ cobra:BiomaCampestre a rdfs:Class ;
     rdfs:subClassOf cobra:Bioma .
 
 
-# --- Raiz 3: Dentição ---
+# --- Raiz 4: Denti��o ---
 cobra:TipoDenticao a rdfs:Class .
 
 
@@ -58,26 +54,26 @@ cobra:TipoDenticao a rdfs:Class .
 # Propriedades de obejtos (5 ObjectProperties com domain, range e OWL)
 # ==============================================================================
 
-# Relação Serpente -> Bioma
+# Rela��o Serpente -> Bioma
 cobra:habitaBioma a owl:ObjectProperty ;
     rdfs:domain cobra:Serpente ;
     rdfs:range cobra:Bioma .
 
-# Relação Inversa Bioma -> Serpente
-cobra:eHabitadoPor a owl:ObjectProperty ;
+# Rela��o Inversa Bioma -> Serpente
+cobra:biomaHabitadoPor a owl:ObjectProperty ;
     owl:inverseOf cobra:habitaBioma . # Axioma OWL 2: Inversa
 
-# Relação Serpente -> TipoDenticao
+# Rela��o Serpente -> TipoDenticao
 cobra:possuiDenticao a owl:ObjectProperty ;
     rdfs:domain cobra:Serpente ;
     rdfs:range cobra:TipoDenticao .
 
-# Relação Simétrica entre Serpentes que compartilham o mesmo ecossistema
+# Rela��o Sim�trica entre Serpentes que compartilham o mesmo ecossistema
 cobra:eSimpatricaCom a owl:ObjectProperty, owl:SymmetricProperty ; # Axioma OWL 3: Simetria
     rdfs:domain cobra:Serpente ;
     rdfs:range cobra:Serpente .
 
-# Relação Simétrica de Parentesco Taxonômico/Evolutivo entre Serpentes
+# Rela��o Sim�trica de Parentesco Taxon�mico/Evolutivo entre Serpentes
 cobra:temParenteProximo a owl:ObjectProperty, owl:SymmetricProperty ; # Axioma OWL 4: Simetria
     rdfs:domain cobra:Serpente ;
     rdfs:range cobra:Serpente .
@@ -87,8 +83,12 @@ cobra:temParenteProximo a owl:ObjectProperty, owl:SymmetricProperty ; # Axioma O
 # Propriedades de dados (6 DatatypeProperties com domain e range)
 # ==============================================================================
 
-# Nome Científico (Único por espécie)
+# Nome Cient�fico (�nico por esp�cie)
 cobra:nomeCientifico a owl:DatatypeProperty, owl:FunctionalProperty ; # Axioma OWL 5: Funcional
+    rdfs:domain cobra:Serpente ;
+    rdfs:range xsd:string .
+
+cobra:paisOrigem a owl:DatatypeProperty, owl:FunctionalProperty ;
     rdfs:domain cobra:Serpente ;
     rdfs:range xsd:string .
 
@@ -97,32 +97,32 @@ cobra:nomePopular a owl:DatatypeProperty ;
     rdfs:domain cobra:Serpente ;
     rdfs:range xsd:string .
 
-# Comprimento Médio em metros
+# Comprimento M�dio em metros
 cobra:comprimentoMedioMetros a owl:DatatypeProperty ;
     rdfs:domain cobra:Serpente ;
     rdfs:range xsd:decimal .
 
-# Hábito Noturno (Verdadeiro/Falso)
+# H�bito Noturno (Verdadeiro/Falso)
 cobra:eNoturna a owl:DatatypeProperty ;
     rdfs:domain cobra:Serpente ;
     rdfs:range xsd:boolean .
 
-# Nível de Risco de Acidente Ofídico (escala de 1 a 5)
+# N�vel de Risco de Acidente Of�dico (escala de 1 a 5)
 cobra:nivelRiscoAcidente a owl:DatatypeProperty ;
     rdfs:domain cobra:Serpente ;
     rdfs:range xsd:integer .
 
-# Hábitos Alimentares
+# H�bitos Alimentares
 cobra:alimentacao a owl:DatatypeProperty ;
     rdfs:domain cobra:Serpente ;
     rdfs:range xsd:string .
 
 # ==============================================================================
-# Instâncias (27 Instâncias no Total)
+# Inst�ncias (27 Inst�ncias no Total)
 # ==============================================================================
 
 # ------------------------------------------------------------------------------
-# Instâncias de Biomas (5)
+# Inst�ncias de Biomas (5)
 # ------------------------------------------------------------------------------
 cobra:Caatinga a cobra:BiomaCampestre .
 cobra:Cerrado a cobra:BiomaCampestre .
@@ -130,8 +130,13 @@ cobra:MataAtlantica a cobra:BiomaFlorestal .
 cobra:Amazonia a cobra:BiomaFlorestal .
 cobra:Pantanal a cobra:BiomaCampestre .
 
+# -- NOVO ---------------------------------------------------------------------
+cobra:FlorestaTropical a cobra:BiomaFlorestal .
+cobra:ArbustosSecos a cobra:BiomaCampestre .
+cobra:FlorestaTemperada a cobra:BiomaFlorestal .
+
 # ------------------------------------------------------------------------------
-# Instâncias de Tipos de Dentição (4)
+# Inst�ncias de Tipos de Denti��o (4)
 # ------------------------------------------------------------------------------
 cobra:Solenoglifa a cobra:TipoDenticao .
 cobra:Proteroglifa a cobra:TipoDenticao .
@@ -139,10 +144,11 @@ cobra:Opistoglifa a cobra:TipoDenticao .
 cobra:Aglifa a cobra:TipoDenticao .
 
 # ------------------------------------------------------------------------------
-# Instâncias de Viperidae (4 Espécies - Peçonhentas)
+# Inst�ncias de Viperidae (4 Esp�cies - Pe�onhentas)
 # ------------------------------------------------------------------------------
 cobra:JararacaDaCaatinga a cobra:Viperidae ;
     cobra:nomeCientifico "Bothrops erythromelas" ;
+    cobra:paisOrigem "Brasil" ;
     cobra:nomePopular "Jararaca-da-Caatinga" ;
     cobra:comprimentoMedioMetros 0.6 ;
     cobra:eNoturna true ;
@@ -155,6 +161,7 @@ cobra:JararacaDaCaatinga a cobra:Viperidae ;
 
 cobra:JararacaComum a cobra:Viperidae ;
     cobra:nomeCientifico "Bothrops jararaca" ;
+    cobra:paisOrigem "Brasil" ;
     cobra:nomePopular "Jararaca" ;
     cobra:comprimentoMedioMetros 1.2 ;
     cobra:eNoturna true ;
@@ -165,29 +172,122 @@ cobra:JararacaComum a cobra:Viperidae ;
 
 cobra:Cascavel a cobra:Viperidae ;
     cobra:nomeCientifico "Crotalus durissus" ;
+    cobra:paisOrigem "Brasil" ;
     cobra:nomePopular "Cascavel" ;
     cobra:comprimentoMedioMetros 1.5 ;
     cobra:eNoturna true ;
     cobra:nivelRiscoAcidente 5 ;
-    cobra:alimentacao "Roedores e pequenos mamíferos" ;
+    cobra:alimentacao "Roedores e pequenos mam�feros" ;
     cobra:habitaBioma cobra:Caatinga, cobra:Cerrado ;
     cobra:possuiDenticao cobra:Solenoglifa .
 
 cobra:Surucucu a cobra:Viperidae ;
     cobra:nomeCientifico "Lachesis muta" ;
+    cobra:paisOrigem "Brasil" ;
     cobra:nomePopular "Surucucu-pico-de-jaca" ;
     cobra:comprimentoMedioMetros 2.5 ;
     cobra:eNoturna true ;
     cobra:nivelRiscoAcidente 5 ;
-    cobra:alimentacao "Pequenos e médios mamíferos" ;
+    cobra:alimentacao "Pequenos e m�dios mam�feros" ;
     cobra:habitaBioma cobra:Amazonia, cobra:MataAtlantica ;
     cobra:possuiDenticao cobra:Solenoglifa .
 
+cobra:Terciopelo a cobra:Viperidae ;
+    cobra:nomeCientifico "Bothrops asper" ;
+    cobra:paisOrigem "Costa Rica" ;
+    cobra:nomePopular "Terciopelo" ;
+    cobra:comprimentoMedioMetros 1.5 ;
+    cobra:eNoturna true ;
+    cobra:nivelRiscoAcidente 5 ;
+    cobra:alimentacao "Mam�feros pequenos, aves, anf�bios e lagartos" ;
+    cobra:habitaBioma cobra:FlorestaTropical ;
+    cobra:possuiDenticao cobra:Solenoglifa ;
+    cobra:temParenteProximo cobra:JararacaComum .
+
+cobra:SerpenteSaltadora a cobra:Viperidae ;
+    cobra:nomeCientifico "Metlapilcoatlus nummifer" ;
+    cobra:paisOrigem "M�xico" ;
+    cobra:nomePopular "Serpente Saltadora" ;
+    cobra:comprimentoMedioMetros 0.6 ;
+    cobra:eNoturna true ;
+    cobra:nivelRiscoAcidente 3 ;
+    cobra:alimentacao "Pequenos mam�feros, aves e anf�bios" ;
+    cobra:habitaBioma cobra:FlorestaTropical ;
+    cobra:possuiDenticao cobra:Solenoglifa ;
+    cobra:temParenteProximo cobra:Terciopelo .
+
+cobra:CobraDePestana a cobra:Viperidae ;
+    cobra:nomeCientifico "Bothriechis schlegelii" ;
+    cobra:paisOrigem "Col�mbia" ;
+    cobra:nomePopular "Cobra-de-pestana" ;
+    cobra:comprimentoMedioMetros 0.7 ;
+    cobra:eNoturna true ;
+    cobra:nivelRiscoAcidente 4 ;
+    cobra:alimentacao "Mam�feros pequenos, aves, anf�bios e lagartos" ;
+    cobra:habitaBioma cobra:FlorestaTropical ;
+    cobra:possuiDenticao cobra:Solenoglifa ;
+    cobra:temParenteProximo cobra:Terciopelo .
+
+
+# -- NOVO -----------------------------------------------------
+
+# Surucucu-da-Costa-Rica (Lachesis stenophrys)
+cobra:SurucucuCentroAmericano a cobra:Viperidae ;
+    cobra:nomeCientifico "Lachesis stenophrys" ;
+    cobra:paisOrigem "Costa Rica" ;
+    cobra:nomePopular "Zentralamerikanischer Buschmeister" ;
+    cobra:comprimentoMedioMetros 3.0 ;
+    cobra:eNoturna true ;
+    cobra:nivelRiscoAcidente 5 ;
+    cobra:alimentacao "Pequenos roedores (especialmente espinhosos)" ;
+    cobra:habitaBioma cobra:FlorestaTropical ;
+    cobra:possuiDenticao cobra:Solenoglifa ;
+    cobra:temParenteProximo cobra:Surucucu .
+
+# Cascavel-de-Cauda-Preta (Crotalus molossus)
+cobra:CascavelCaudaPreta a cobra:Viperidae ;
+    cobra:nomeCientifico "Crotalus molossus" ;
+    cobra:paisOrigem "M�xico" ;
+    cobra:nomePopular "Black-tailed Rattlesnake" ;
+    cobra:comprimentoMedioMetros 1.0 ;
+    cobra:eNoturna true ;
+    cobra:nivelRiscoAcidente 4 ;
+    cobra:alimentacao "Roedores, aves e lagartos" ;
+    cobra:habitaBioma cobra:ArbustosSecos, cobra:FlorestaTemperada ;
+    cobra:possuiDenticao cobra:Solenoglifa ;
+    cobra:eSimpatricaCom cobra:CascavelCentroAmericana ;
+    cobra:temParenteProximo cobra:Cascavel .
+
+cobra:BocaDeAlgodao a cobra:Viperidae ;
+    cobra:nomeCientifico "Agkistrodon piscivorus" ;
+    cobra:paisOrigem "Estados Unidos" ;
+    cobra:nomePopular "Boca-de-algod�o" ;
+    cobra:comprimentoMedioMetros 0.8 ;
+    cobra:eNoturna true ;
+    cobra:nivelRiscoAcidente 4 ;
+    cobra:alimentacao "Peixes, anf�bios, pequenos mam�feros, aves e outras cobras" ;
+    cobra:habitaBioma cobra:FlorestaTemperada, cobra:ArbustosSecos ;
+    cobra:possuiDenticao cobra:Solenoglifa ; # � uma v�bora da subfam�lia Crotalinae, com presas solen�glifas
+    cobra:temParenteProximo cobra:Terciopelo . # Ambos s�o v�boras da subfam�lia Crotalinae
+
+cobra:CascavelAna a cobra:Viperidae ;
+    cobra:nomeCientifico "Crotalus concolor" ;
+    cobra:paisOrigem "Estados Unidos" ;
+    cobra:nomePopular "Cascavel-an�" ;
+    cobra:comprimentoMedioMetros 0.55 ;
+    cobra:eNoturna true ;
+    cobra:nivelRiscoAcidente 4 ;
+    cobra:alimentacao "Lagartos, pequenos mam�feros e aves" ;
+    cobra:habitaBioma cobra:ArbustosSecos ;
+    cobra:possuiDenticao cobra:Solenoglifa ;
+    cobra:temParenteProximo cobra:Cascavel .
+
 # ------------------------------------------------------------------------------
-# Instâncias de Elapidae (2 Espécies - Peçonhentas)
+# Inst�ncias de Elapidae (2 Esp�cies - Pe�onhentas)
 # ------------------------------------------------------------------------------
 cobra:CoralVerdadeira a cobra:Elapidae ;
     cobra:nomeCientifico "Micrurus ibiboboca" ;
+    cobra:paisOrigem "Brasil" ;
     cobra:nomePopular "Coral-verdadeira" ;
     cobra:comprimentoMedioMetros 0.8 ;
     cobra:eNoturna true ;
@@ -198,53 +298,98 @@ cobra:CoralVerdadeira a cobra:Elapidae ;
 
 cobra:CoralAmazonica a cobra:Elapidae ;
     cobra:nomeCientifico "Micrurus lemniscatus" ;
-    cobra:nomePopular "Coral-amazônica" ;
+    cobra:paisOrigem "Brasil" ;
+    cobra:nomePopular "Coral-amaz�nica" ;
     cobra:comprimentoMedioMetros 0.9 ;
     cobra:eNoturna true ;
     cobra:nivelRiscoAcidente 4 ;
-    cobra:alimentacao "Peixes e anfíbios" ;
+    cobra:alimentacao "Peixes e anf�bios" ;
     cobra:habitaBioma cobra:Amazonia ;
     cobra:possuiDenticao cobra:Proteroglifa .
 
+# -- NOVO -----------------------------------------------------------
+
+# Coral Centro-Americana (Micrurus nigrocinctus)
+cobra:CoralCentroAmericana a cobra:Elapidae ;
+    cobra:nomeCientifico "Micrurus nigrocinctus" ;
+    cobra:paisOrigem "Costa Rica" ;
+    cobra:nomePopular "Coral Centroamericana" ;
+    cobra:comprimentoMedioMetros 0.7 ;
+    cobra:eNoturna true ;
+    cobra:nivelRiscoAcidente 4 ;
+    cobra:alimentacao "Outras serpentes, lagartos e anf�sbenas" ;
+    cobra:habitaBioma cobra:FlorestaTropical ;
+    cobra:possuiDenticao cobra:Proteroglifa ;
+    cobra:eSimpatricaCom cobra:Terciopelo ;
+    cobra:temParenteProximo cobra:CoralVerdadeira .
+
 # ------------------------------------------------------------------------------
-# Instâncias de Boidae (3 Espécies - Não Peçonhentas)
+# Inst�ncias de Boidae (3 Esp�cies - N�o Pe�onhentas)
 # ------------------------------------------------------------------------------
 cobra:Jiboia a cobra:Boidae ;
     cobra:nomeCientifico "Boa constrictor" ;
+    cobra:paisOrigem "Brasil" ;
     cobra:nomePopular "Jiboia" ;
     cobra:comprimentoMedioMetros 2.0 ;
     cobra:eNoturna true ;
     cobra:nivelRiscoAcidente 1 ;
-    cobra:alimentacao "Aves e mamíferos" ;
+    cobra:alimentacao "Aves e mam�feros" ;
     cobra:habitaBioma cobra:Caatinga, cobra:Cerrado, cobra:Amazonia ;
     cobra:possuiDenticao cobra:Aglifa .
 
 cobra:SucuriVerde a cobra:Boidae ;
     cobra:nomeCientifico "Eunectes murinus" ;
+    cobra:paisOrigem "Brasil" ;
     cobra:nomePopular "Sucuri-verde" ;
     cobra:comprimentoMedioMetros 4.5 ;
     cobra:eNoturna false ;
     cobra:nivelRiscoAcidente 2 ;
-    cobra:alimentacao "Peixes, aves e mamíferos" ;
+    cobra:alimentacao "Peixes, aves e mam�feros" ;
     cobra:habitaBioma cobra:Amazonia, cobra:Pantanal ;
     cobra:possuiDenticao cobra:Aglifa .
 
 cobra:SucuriAmarela a cobra:Boidae ;
     cobra:nomeCientifico "Eunectes notaeus" ;
+    cobra:paisOrigem "Brasil" ;
     cobra:nomePopular "Sucuri-amarela" ;
     cobra:comprimentoMedioMetros 3.0 ;
     cobra:eNoturna false ;
     cobra:nivelRiscoAcidente 2 ;
-    cobra:alimentacao "Peixes e jacarés pequenos" ;
+    cobra:alimentacao "Peixes e jacar�s pequenos" ;
     cobra:habitaBioma cobra:Pantanal ;
     cobra:possuiDenticao cobra:Aglifa ;
     cobra:temParenteProximo cobra:SucuriVerde .
 
+# -- NOVO -----------------------------------------------------------
+
+cobra:Papagaio a cobra:Boidae ;
+    cobra:nomeCientifico "Corallus caninus" ;
+    cobra:paisOrigem "Brasil" ;
+    cobra:nomePopular "Cobra-papagaio" ;
+    cobra:comprimentoMedioMetros 1.5 ;
+    cobra:eNoturna true ;
+    cobra:nivelRiscoAcidente 1 ;
+    cobra:alimentacao "Roedores, pequenas aves e r�pteis" ;
+    cobra:habitaBioma cobra:Amazonia ;
+    cobra:possuiDenticao cobra:Aglifa .
+
+cobra:Salamanta a cobra:Boidae ;
+    cobra:nomeCientifico "Epicrates cenchria" ;
+    cobra:paisOrigem "Brasil" ;
+    cobra:nomePopular "Salamanta" ;
+    cobra:comprimentoMedioMetros 1.7 ;
+    cobra:eNoturna true ;
+    cobra:nivelRiscoAcidente 1 ;
+    cobra:alimentacao "Pequenos roedores, lagartos e aves" ;
+    cobra:habitaBioma cobra:Amazonia ;
+    cobra:possuiDenticao cobra:Aglifa .
+
 # ------------------------------------------------------------------------------
-# Instâncias de Colubridae (8 Espécies - Não Peçonhentas)
+# Inst�ncias de Colubridae (8 Esp�cies - N�o Pe�onhentas)
 # ------------------------------------------------------------------------------
 cobra:FalsaCoral a cobra:Colubridae ;
     cobra:nomeCientifico "Oxyrhopus trigeminus" ;
+    cobra:paisOrigem "Brasil" ;
     cobra:nomePopular "Falsa-coral" ;
     cobra:comprimentoMedioMetros 0.7 ;
     cobra:eNoturna true ;
@@ -256,27 +401,30 @@ cobra:FalsaCoral a cobra:Colubridae ;
 
 cobra:CobraCipoVerde a cobra:Colubridae ;
     cobra:nomeCientifico "Philodryas olfersii" ;
-    cobra:nomePopular "Cobra-cipó-verde" ;
+    cobra:paisOrigem "Brasil" ;
+    cobra:nomePopular "Cobra-cip�-verde" ;
     cobra:comprimentoMedioMetros 1.0 ;
     cobra:eNoturna false ;
     cobra:nivelRiscoAcidente 2 ;
-    cobra:alimentacao "Anfíbios, aves e pequenos roedores" ;
+    cobra:alimentacao "Anf�bios, aves e pequenos roedores" ;
     cobra:habitaBioma cobra:Caatinga, cobra:Cerrado, cobra:MataAtlantica ;
     cobra:possuiDenticao cobra:Opistoglifa ;
     cobra:temParenteProximo cobra:CorreCampo .
 
 cobra:CorreCampo a cobra:Colubridae ;
     cobra:nomeCientifico "Philodryas nattereri" ;
+    cobra:paisOrigem "Brasil" ;
     cobra:nomePopular "Corre-campo" ;
     cobra:comprimentoMedioMetros 1.1 ;
     cobra:eNoturna false ;
     cobra:nivelRiscoAcidente 2 ;
-    cobra:alimentacao "Lagartos, ovos e pequenos mamíferos" ;
+    cobra:alimentacao "Lagartos, ovos e pequenos mam�feros" ;
     cobra:habitaBioma cobra:Caatinga, cobra:Cerrado ;
     cobra:possuiDenticao cobra:Opistoglifa .
 
 cobra:Caninana a cobra:Colubridae ;
     cobra:nomeCientifico "Spilotes pullatus" ;
+    cobra:paisOrigem "Brasil" ;
     cobra:nomePopular "Caninana" ;
     cobra:comprimentoMedioMetros 2.0 ;
     cobra:eNoturna false ;
@@ -287,16 +435,18 @@ cobra:Caninana a cobra:Colubridae ;
 
 cobra:CobraCipo a cobra:Colubridae ;
     cobra:nomeCientifico "Chironius carinatus" ;
-    cobra:nomePopular "Cobra-cipó" ;
+    cobra:paisOrigem "Brasil" ;
+    cobra:nomePopular "Cobra-cip�" ;
     cobra:comprimentoMedioMetros 1.2 ;
     cobra:eNoturna false ;
     cobra:nivelRiscoAcidente 1 ;
-    cobra:alimentacao "Anfíbios e lagartos" ;
+    cobra:alimentacao "Anf�bios e lagartos" ;
     cobra:habitaBioma cobra:MataAtlantica, cobra:Amazonia ;
     cobra:possuiDenticao cobra:Aglifa .
 
 cobra:Mussurana a cobra:Colubridae ;
     cobra:nomeCientifico "Pseudoboa nigra" ;
+    cobra:paisOrigem "Brasil" ;
     cobra:nomePopular "Mussurana" ;
     cobra:comprimentoMedioMetros 1.4 ;
     cobra:eNoturna true ;
@@ -307,6 +457,7 @@ cobra:Mussurana a cobra:Colubridae ;
 
 cobra:CobraVerde a cobra:Colubridae ;
     cobra:nomeCientifico "Erythrolamprus reginae" ;
+    cobra:paisOrigem "Brasil" ;
     cobra:nomePopular "Cobra-verde-de-jardim" ;
     cobra:comprimentoMedioMetros 0.6 ;
     cobra:eNoturna false ;
@@ -317,23 +468,27 @@ cobra:CobraVerde a cobra:Colubridae ;
 
 cobra:FalsaJararaca a cobra:Colubridae ;
     cobra:nomeCientifico "Xenodon merremii" ;
+    cobra:paisOrigem "Brasil" ;
     cobra:nomePopular "Boipeva / Falsa-Jararaca" ;
     cobra:comprimentoMedioMetros 1.0 ;
     cobra:eNoturna false ;
     cobra:nivelRiscoAcidente 1 ;
-    cobra:alimentacao "Sapos e rãs" ;
+    cobra:alimentacao "Sapos e r�s" ;
     cobra:habitaBioma cobra:Cerrado, cobra:Caatinga, cobra:MataAtlantica ;
     cobra:possuiDenticao cobra:Opistoglifa .
 
 # ------------------------------------------------------------------------------
-# Instâncias de Aniliidae (1 Espécie - Não Peçonhenta)
+# Inst�ncias de Aniliidae (1 Esp�cie - N�o Pe�onhenta)
 # ------------------------------------------------------------------------------
 cobra:CobraCega a cobra:Aniliidae ;
     cobra:nomeCientifico "Anilius scytale" ;
+    cobra:paisOrigem "Brasil" ;
     cobra:nomePopular "Cobra-cega" ;
     cobra:comprimentoMedioMetros 0.7 ;
     cobra:eNoturna true ;
     cobra:nivelRiscoAcidente 1 ;
-    cobra:alimentacao "Anfíbios subterrâneos e peixes-cobra" ;
+    cobra:alimentacao "Anf�bios subterr�neos e peixes-cobra" ;
     cobra:habitaBioma cobra:Amazonia ;
     cobra:possuiDenticao cobra:Aglifa .
+
+# -- NOVO ----------------------------------------------------------------------
