@@ -106,7 +106,9 @@ konda/
 
 ## 🔄 Fluxo do Pipeline
 
-![Pipeline de Arquitetura do Sistema Konda](docs/arquitetura_konda.png)
+<p align="center">
+  <img src="imagens/pipeline_execution.png" alt="Pipeline de Arquitetura do Sistema Konda" width="850">
+</p>
 
 ---
 
