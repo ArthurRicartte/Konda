@@ -1,12 +1,13 @@
 # 🐍 Konda — Assistente Especialista em Serpentes via GraphRAG
 
 > Sistema Baseado em Conhecimento (SBC) que integra raciocínio simbólico em **OWL-RL** e **SPARQL** com **Modelos de Linguagem (Gemini)** para responder perguntas sobre serpentes das Américas.
+
 ---
 
 ## 🔗 Links da Apresentação
 
-* 📄 **Relatório Técnico:** [Acessar Relatório Completo](INSERIR_LINK_DO_RELATORIO)
-* 🎥 **Demonstração em Vídeo:** [Assistir Demonstração](INSERIR_LINK_DA_DEMONSTRACAO)
+- 📄 **Relatório Técnico:** [Acessar Relatório Completo](INSERIR_LINK_DO_RELATORIO)
+- 🎥 **Demonstração em Vídeo:** [Assistir Demonstração](https://youtu.be/cVdkFoU9Ce0?si=RxGYg-zcE-vJ3vHs)
 
 ---
 
@@ -14,8 +15,16 @@
 
 O Brasil e o continente americano abrigam uma enorme diversidade de serpentes, incluindo espécies de importância médica (como cascavéis, jararacas e corais-verdadeiras) e espécies inofensivas que frequentemente sofrem com desinformação.
 
-* **Problema com LLMs puros:** Modelos de linguagem tradicionais podem misturar características taxonômicas, confundir tipos de dentição ou alucinar informações sobre biomas e peçonha.
-* **Solução proposta:** Construir uma base de conhecimento formal e auditável sobre ofídios americanos e acoplá-la a um LLM apenas para compreensão da pergunta e síntese da resposta final, tornando o aprendizado mais seguro, lúdico e confiável.
+- **Problema com LLMs puros:** Modelos de linguagem tradicionais podem misturar características taxonômicas, confundir tipos de dentição ou alucinar informações sobre biomas e peçonha.
+- **Solução proposta:** Construir uma base de conhecimento formal e auditável sobre ofídios americanos e acoplá-la a um LLM apenas para compreensão da pergunta e síntese da resposta final, tornando o aprendizado mais seguro, lúdico e confiável.
+
+---
+
+## 📚 Fontes de Conhecimento da Ontologia
+
+- **[Manual de Serpentes da Caatinga (LabHerpeto/UFRN)](http://labherpeto.cb.ufrn.br/pdf/manual.pdf):** Dados morfológicos, ecológicos e de importância médica das espécies nordestinas.
+- **[iNaturalist](https://www.inaturalist.org/):** Referência para classificação taxonômica (Família, Gênero e Espécie) e ocorrência geográfica nas Américas.
+- **[National Geographic Brasil — Cobras: tudo sobre esses répteis](https://www.nationalgeographicbrasil.com/animais/cobras) & Cobras e Lagartos (Editora Europa):** Apoio na curadoria de curiosidades e características gerais dos répteis.
 
 ---
 
@@ -28,23 +37,55 @@ O **Konda** combina duas abordagens complementares da Inteligência Artificial (
 | **Representação e Inferência** | **RDF / RDFS / OWL-RL** | Permite formalizar hierarquias taxonômicas, tipos de dentição, biomas e relações simétricas/inversas (ex.: `eSimpatricaCom`), materializando conhecimento implícito (como classificar automaticamente `Peconhenta` ou `NaoPeconhenta`) antes mesmo da consulta. |
 | **Recuperação e Ancoragem** | **GraphRAG (SPARQL + Gemini)** | Em vez de buscar trechos soltos por similaridade vetorial, o sistema extrai entidades da pergunta em JSON, consulta a vizinhança direta (*1-hop*) no grafo via **SPARQL** e obriga o **Gemini** a responder **exclusivamente** com base nas triplas recuperadas. |
 
-### 🔄 Fluxo do Pipeline
+---
 
-```text
-[ Ontologia OWL (OntoSerpentes.ttl) ] ──(Inferência OWL-RL)──> [ Ontologia Expandida em Memória ]
-                                                                               │
-[ Pergunta do Usuário (Streamlit) ]                                            │ (Base de Consulta)
-                 │                                                             ▼
-    (Extração JSON via Gemini) ────────────────────────────────────> [ Consulta SPARQL ]
-                                                                               │
-                                                                    (Retorno do SPARQL)
-                                                                               ▼
-                                                              [ Subgrafo Recuperado (Contexto) ]
-                                                                               │
-                                                               (Geração Ancorada via Gemini)
-                                                                     ├──> [ Resposta Final ]
-                                                                     └──> [ Cadeia de Raciocínio ]
-```
+## 🐍 Base de Conhecimento (`OntoSerpentes.ttl`)
+
+### Relações e Atributos Modelados
+
+| Tipo | Propriedade | Descrição / Axioma OWL |
+| :--- | :--- | :--- |
+| **Relação (`ObjectProperty`)** | `habitaBioma` / `biomaHabitadoPor` | Liga a serpente ao bioma (`BiomaFlorestal` ou `BiomaCampestre`), com relação inversa (`owl:inverseOf`). |
+| **Relação (`ObjectProperty`)** | `possuiDenticao` | Associa a espécie ao tipo de dentição (`Solenoglifa`, `Proteroglifa`, `Opistoglifa` ou `Aglifa`). |
+| **Relação (`ObjectProperty`)** | `eSimpatricaCom` | Indica espécies que compartilham o mesmo ecossistema (`owl:SymmetricProperty`). |
+| **Relação (`ObjectProperty`)** | `temParenteProximo` | Indica proximidade taxonômica/evolutiva entre serpentes (`owl:SymmetricProperty`). |
+| **Atributo (`DatatypeProperty`)** | `nomeCientifico` / `paisOrigem` | Identificação taxonômica única e país de origem (`owl:FunctionalProperty`, `xsd:string`). |
+| **Atributo (`DatatypeProperty`)** | `nomePopular` / `alimentacao` | Nomes comuns da espécie e hábitos alimentares (`xsd:string`). |
+| **Atributo (`DatatypeProperty`)** | `comprimentoMedioMetros` | Tamanho médio adulto em metros (`xsd:decimal`). |
+| **Atributo (`DatatypeProperty`)** | `eNoturna` / `nivelRiscoAcidente` | Hábito noturno (`xsd:boolean`) e escala de risco ofídico de 1 a 5 (`xsd:integer`). |
+
+### Espécies Instanciadas (28 Serpentes)
+
+| Classificação (Inferida) | Família | Nome Popular | Nome Científico | País | Dentição | Bioma(s) | Risco |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :---: |
+| **Peçonhenta** | `Viperidae` | Jararaca-da-Caatinga | *Bothrops erythromelas* | Brasil | Solenóglifa | Caatinga | 5 |
+| **Peçonhenta** | `Viperidae` | Jararaca | *Bothrops jararaca* | Brasil | Solenóglifa | Mata Atlântica | 5 |
+| **Peçonhenta** | `Viperidae` | Cascavel | *Crotalus durissus* | Brasil | Solenóglifa | Caatinga, Cerrado | 5 |
+| **Peçonhenta** | `Viperidae` | Surucucu-pico-de-jaca | *Lachesis muta* | Brasil | Solenóglifa | Amazônia, Mata Atlântica | 5 |
+| **Peçonhenta** | `Viperidae` | Terciopelo | *Bothrops asper* | Costa Rica | Solenóglifa | Floresta Tropical | 5 |
+| **Peçonhenta** | `Viperidae` | Serpente Saltadora | *Metlapilcoatlus nummifer* | México | Solenóglifa | Floresta Tropical | 3 |
+| **Peçonhenta** | `Viperidae` | Cobra-de-pestana | *Bothriechis schlegelii* | Colômbia | Solenóglifa | Floresta Tropical | 4 |
+| **Peçonhenta** | `Viperidae` | Surucucu Centro-Americano | *Lachesis stenophrys* | Costa Rica | Solenóglifa | Floresta Tropical | 5 |
+| **Peçonhenta** | `Viperidae` | Cascavel-de-cauda-preta | *Crotalus molossus* | México | Solenóglifa | Arbustos Secos, Floresta Temperada | 4 |
+| **Peçonhenta** | `Viperidae` | Boca-de-algodão | *Agkistrodon piscivorus* | Estados Unidos | Solenóglifa | Floresta Temperada, Arbustos Secos | 4 |
+| **Peçonhenta** | `Viperidae` | Cascavel-anã | *Crotalus concolor* | Estados Unidos | Solenóglifa | Arbustos Secos | 4 |
+| **Peçonhenta** | `Elapidae` | Coral-verdadeira | *Micrurus ibiboboca* | Brasil | Proteróglifa | Caatinga, Mata Atlântica | 4 |
+| **Peçonhenta** | `Elapidae` | Coral-amazônica | *Micrurus lemniscatus* | Brasil | Proteróglifa | Amazônia | 4 |
+| **Peçonhenta** | `Elapidae` | Coral Centro-Americana | *Micrurus nigrocinctus* | Costa Rica | Proteróglifa | Floresta Tropical | 4 |
+| **Não Peçonhenta** | `Boidae` | Jiboia | *Boa constrictor* | Brasil | Áglifa | Caatinga, Cerrado, Amazônia | 1 |
+| **Não Peçonhenta** | `Boidae` | Sucuri-verde | *Eunectes murinus* | Brasil | Áglifa | Amazônia, Pantanal | 2 |
+| **Não Peçonhenta** | `Boidae` | Sucuri-amarela | *Eunectes notaeus* | Brasil | Áglifa | Pantanal | 2 |
+| **Não Peçonhenta** | `Boidae` | Cobra-papagaio | *Corallus caninus* | Brasil | Áglifa | Amazônia | 1 |
+| **Não Peçonhenta** | `Boidae` | Salamanta | *Epicrates cenchria* | Brasil | Áglifa | Amazônia | 1 |
+| **Não Peçonhenta** | `Colubridae` | Falsa-coral | *Oxyrhopus trigeminus* | Brasil | Opistóglifa | Caatinga, Cerrado | 1 |
+| **Não Peçonhenta** | `Colubridae` | Cobra-cipó-verde | *Philodryas olfersii* | Brasil | Opistóglifa | Caatinga, Cerrado, Mata Atlântica | 2 |
+| **Não Peçonhenta** | `Colubridae` | Corre-campo | *Philodryas nattereri* | Brasil | Opistóglifa | Caatinga, Cerrado | 2 |
+| **Não Peçonhenta** | `Colubridae` | Caninana | *Spilotes pullatus* | Brasil | Áglifa | Mata Atlântica, Cerrado | 1 |
+| **Não Peçonhenta** | `Colubridae` | Cobra-cipó | *Chironius carinatus* | Brasil | Áglifa | Mata Atlântica, Amazônia | 1 |
+| **Não Peçonhenta** | `Colubridae` | Mussurana | *Pseudoboa nigra* | Brasil | Opistóglifa | Cerrado, Caatinga | 1 |
+| **Não Peçonhenta** | `Colubridae` | Cobra-verde-de-jardim | *Erythrolamprus reginae* | Brasil | Opistóglifa | Amazônia, Mata Atlântica | 1 |
+| **Não Peçonhenta** | `Colubridae` | Boipeva / Falsa-Jararaca | *Xenodon merremii* | Brasil | Opistóglifa | Cerrado, Caatinga, Mata Atlântica | 1 |
+| **Não Peçonhenta** | `Aniliidae` | Cobra-cega | *Anilius scytale* | Brasil | Áglifa | Amazônia | 1 |
 
 ---
 
@@ -63,22 +104,20 @@ konda/
 
 ---
 
-## 🛠️ Ferramentas e Tecnologias Utilizadas
+## 🔄 Fluxo do Pipeline
 
-* **Python 3.10+:** Linguagem base para integração entre o motor simbólico, o LLM e a interface.
-* **RDFLib (`v. 7.6.0`):** Manipulação do grafo RDF em memória, leitura de arquivos `.ttl` e execução de queries **SPARQL**.
-* **OWL-RL (`v. 7.6.2`):** Motor de inferência (`DeductiveClosure`) responsável pela expansão automática das regras lógicas da ontologia.
-* **Google GenAI SDK (`v. 3.9.0`):** Integração com o modelo **Gemini** para extração semântica estruturada (JSON) e síntese textual restrita ao subgrafo.
-* **Streamlit (`v. 1.68.0`):** Interface web interativa com exibição transparente do **Subgrafo Extraído** e da **Cadeia de Raciocínio** a cada resposta.
-* **Python-dotenv (`v. 1.2.4`):** Carregamento seguro das variáveis de ambiente.
+![Pipeline de Arquitetura do Sistema Konda](docs/arquitetura_konda.png)
 
 ---
 
-## 📚 Fontes de Conhecimento da Ontologia
+## 🛠️ Ferramentas e Tecnologias Utilizadas
 
-* **Manual de Serpentes da Caatinga (LabHerpeto/UFRN):** Dados morfológicos, ecológicos e de importância médica das espécies nordestinas.
-* **iNaturalist:** Referência para classificação taxonômica (Família, Gênero e Espécie) e ocorrência geográfica nas Américas.
-* **Cobras e Lagartos (Editora Europa) & National Geographic Brasil:** Apoio na curadoria de curiosidades e características gerais dos répteis.
+- **Python 3.10+:** Linguagem base para integração entre o motor simbólico, o LLM e a interface.
+- **RDFLib (`v. 7.6.0`):** Manipulação do grafo RDF em memória, leitura de arquivos `.ttl` e execução de queries **SPARQL**.
+- **OWL-RL (`v. 7.6.2`):** Motor de inferência (`DeductiveClosure`) responsável pela expansão automática das regras lógicas da ontologia.
+- **Google GenAI SDK (`v. 3.9.0`):** Integração com o modelo **Gemini** para extração semântica estruturada (JSON) e síntese textual restrita ao subgrafo.
+- **Streamlit (`v. 1.68.0`):** Interface web interativa com exibição transparente do **Subgrafo Extraído** e da **Cadeia de Raciocínio** a cada resposta.
+- **Python-dotenv (`v. 1.2.4`):** Carregamento seguro das variáveis de ambiente.
 
 ---
 
@@ -91,12 +130,12 @@ cd Konda
 ```
 
 ### 2. Criar e ativar o ambiente virtual (`venv`)
-* **Windows:**
+- **Windows:**
   ```bash
   python -m venv .venv
   .venv\Scripts\activate
   ```
-* **Linux / macOS:**
+- **Linux / macOS:**
   ```bash
   python3 -m venv .venv
   source .venv/bin/activate
