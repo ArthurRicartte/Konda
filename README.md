@@ -24,7 +24,7 @@ O Brasil e o continente americano abrigam uma enorme diversidade de serpentes, i
 
 - **[Manual de Serpentes da Caatinga (LabHerpeto/UFRN)](http://labherpeto.cb.ufrn.br/pdf/manual.pdf):** Dados morfológicos, ecológicos e de importância médica das espécies nordestinas.
 - **[iNaturalist](https://www.inaturalist.org/):** Referência para classificação taxonômica (Família, Gênero e Espécie) e ocorrência geográfica nas Américas.
-- **[National Geographic Brasil — Cobras: tudo sobre esses répteis](https://www.nationalgeographicbrasil.com/animais/cobras) & Cobras e Lagartos (Editora Europa):** Apoio na curadoria de curiosidades e características gerais dos répteis.
+- **Cobras e Lagartos: As criaturas mais assustadoras da Terra (Editora Europa):** Obra de consulta utilizada para curadoria de características comportamentais, dentição e curiosidades gerais das serpentes.
 
 ---
 
