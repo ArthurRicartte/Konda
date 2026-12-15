@@ -6,7 +6,7 @@
 
 ## 🔗 Links da Apresentação
 
-- 📄 **Relatório Técnico:** [Acessar Relatório Completo](INSERIR_LINK_DO_RELATORIO)
+- 📄 **Relatório Técnico:** [Acessar Relatório Completo](docs/relatorio_konda.pdf)
 - 🎥 **Demonstração em Vídeo:** [Assistir Demonstração](https://youtu.be/cVdkFoU9Ce0?si=RxGYg-zcE-vJ3vHs)
 
 ---
