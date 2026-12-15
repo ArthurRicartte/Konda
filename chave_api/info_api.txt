@@ -3,4 +3,4 @@ Atenção:
 dentro da pasta chave_api crie um arquivo chamado ".env" e colo dentro dele a sua chave api
 respeitando o seguinte formato:
 
-GEMINI_API_KEY=sua_chave_api_aqui!!!!!!!!!
+GEMINI_API_KEY=sua_chave_api_aqui
